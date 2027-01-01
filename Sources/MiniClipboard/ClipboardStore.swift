@@ -128,4 +128,11 @@ final class ClipboardStore {
     func item(with id: UUID) -> ClipboardItem? {
         items.first { $0.id == id }
     }
+
+    /// 演示模式：整体替换内容（不触发持久化），结束后用备份恢复
+    func replaceItemsForDemo(_ newItems: [ClipboardItem]) {
+        saveWorkItem?.cancel()
+        saveWorkItem = nil
+        items = newItems
+    }
 }

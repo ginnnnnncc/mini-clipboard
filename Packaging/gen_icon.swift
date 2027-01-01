@@ -56,8 +56,9 @@ for i in 0..<4 {
 }
 
 let image = ctx.makeImage()!
-let url = URL(fileURLWithPath: "/tmp/icon1024.png") as CFURL
+let output = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "/tmp/icon1024.png"
+let url = URL(fileURLWithPath: output) as CFURL
 let destination = CGImageDestinationCreateWithURL(url, UTType.png.identifier as CFString, 1, nil)!
 CGImageDestinationAddImage(destination, image, nil)
 CGImageDestinationFinalize(destination)
-print("icon written: /tmp/icon1024.png")
+print("icon written: \(output)")

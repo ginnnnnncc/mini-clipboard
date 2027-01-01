@@ -288,6 +288,27 @@ final class HistoryPanelController: NSObject, NSTableViewDataSource, NSTableView
         Self.logger.info("面板显示")
     }
 
+    /// 演示录制：设置搜索文本并刷新
+    func demoSetSearch(_ text: String) {
+        searchField.stringValue = text
+        query = text
+        reload()
+    }
+
+    /// 演示录制：输出面板在主显示器上的矩形（顶部为原点、四周留出阴影边距，
+    /// 供 screencapture -R 使用）
+    func logDemoRect() {
+        guard let screen = NSScreen.main else { return }
+        let f = panel.frame
+        let pad: CGFloat = 24
+        let rect = CGRect(
+            x: f.minX - pad,
+            y: screen.frame.maxY - f.maxY - pad,
+            width: f.width + pad * 2,
+            height: f.height + pad * 2)
+        Self.logger.info("demo rect=\(Int(rect.minX)),\(Int(rect.minY)),\(Int(rect.width)),\(Int(rect.height))")
+    }
+
     func hide() {
         panel.orderOut(nil)
         stopTrustPolling()
@@ -537,7 +558,7 @@ final class HistoryPanelController: NSObject, NSTableViewDataSource, NSTableView
     }
 
     /// 搜索框/表格上下键：移动列表选择（滚动由选中胶囊弹簧统一驱动）
-    private func moveSelection(_ delta: Int) {
+    func moveSelection(_ delta: Int) {
         let count = filtered.count
         guard count > 0 else { return }
         let current = tableView.selectedRow
