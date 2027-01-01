@@ -6,7 +6,7 @@
 
 ## 演示
 
-![功能演示](Assets/demo.gif)
+<p align="center"><img src="Assets/demo.gif" width="360" alt="功能演示"></p>
 
 ## 功能
 
