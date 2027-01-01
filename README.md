@@ -1,0 +1,66 @@
+# MiniClipboard 简易剪贴板
+
+参考 Windows「Win + V 剪贴板历史」实现的 macOS 菜单栏小工具（Swift + AppKit，无第三方依赖）。
+
+## 功能
+
+- 自动记录复制过的**文本 / 图片**（最多 100 条，内容自动去重置顶）
+- 全局快捷键 **⌘⇧V** 呼出 / 隐藏历史面板（非激活面板，不抢当前 App 焦点）
+- **快捷键可自定义**：菜单栏图标 → 「自定义快捷键…」，点击方框录入新组合键（需至少一个修饰键），设置持久保存
+- 点击条目 / 选中后按 `Enter`：写回剪贴板，并自动向当前 App 的输入框模拟一次 **⌘V**（需辅助功能权限）
+- **失去焦点自动隐藏**：点击其他 App / 切换窗口时面板自动关闭
+- **液态玻璃样式**：面板背景、搜索框、行悬浮/选中胶囊均为原生 `NSGlassEffectView` 液态玻璃（选中以强调色 tint 着色）；行间始终绘制发丝分割线；macOS 27+ 玻璃启用交互反馈（`effectIsInteractive`）
+- 列表极简：文本条目只显示内容本身（三行小字），图片条目以大图预览（112pt）
+- 右键条目：复制并粘贴 / 仅复制 / 固定 / 删除
+- 顶部搜索框实时过滤；`Enter` 选用、`Delete` 删除、`Esc` 关闭
+- 菜单栏图标：显示/隐藏、自定义快捷键、清空历史（固定项保留）、退出
+- 未授权自动粘贴时，面板底部显示提示条，可一键跳转授权页
+
+## 环境要求
+
+- macOS 26+（原生液态玻璃）
+- Swift 5.9+（Xcode Command Line Tools）
+
+## 构建与运行
+
+```bash
+cd MiniClipboard
+swift build -c release
+.build/release/MiniClipboard
+```
+
+开发调试：`swift run`
+
+## 打包安装到 /Applications
+
+```bash
+./Packaging/make-app.sh            # 编译 + 打包 .app + 安装到 /Applications
+./Packaging/make-app.sh ~/Applications   # 或安装到其他目录
+```
+
+脚本会自动生成/复用 `Assets/AppIcon.icns` 图标并做 ad-hoc 签名。卸载：直接删除 `MiniClipboard.app`。
+
+## 自动粘贴授权
+
+模拟 ⌘V 需要辅助功能权限：
+
+**系统设置 → 隐私与安全性 → 辅助功能** → 勾选 `MiniClipboard.app`。
+
+- 面板可见时会每秒自动检测授权状态，授权生效后底部提示条**立即消失**，无需重启应用
+- 应用使用本地自签名证书 `MiniClipboard Local` 打包，**授权一次后更新版本不会失效**；若之前授权过旧版本，请先删除列表中旧的 MiniClipboard 条目再重新添加
+
+## 常用改动
+
+| 配置 | 位置 |
+| --- | --- |
+| 全局快捷键 | 菜单栏「自定义选项…」设置界面（持久化到 UserDefaults），默认值见 `HotKeyConfig` |
+| 历史条数上限 | `AppDelegate.swift` 中 `ClipboardStore(maxCount:)` |
+| 轮询间隔 | `ClipboardMonitor.start(interval:)` |
+| 图片预览大小 | `HistoryCellView.imagePreviewMaxHeight`（宽度按面板宽度与图片宽高比自适应，不放大） |
+| 选中胶囊弹簧动画 | 「自定义选项…」窗口中「选中动画」滑杆（回稳时长 / 过冲幅度），即时生效 |
+| 历史持久化 | 菜单栏「持久化历史记录」开关（默认开启）；数据存于 `~/Library/Application Support/MiniClipboard/history.json`，防抖 1 秒落盘，关闭开关即清除磁盘数据 |
+
+## 说明
+
+- 历史仅保存在内存中，退出即清空（如需持久化可自行扩展 `ClipboardStore`）
+- 复制的文件（Finder 文件对象）暂不支持记录
