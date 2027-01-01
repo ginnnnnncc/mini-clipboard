@@ -6,7 +6,7 @@
 
 ## 演示
 
-<p align="center"><img src="Assets/demo.gif" width="360" alt="功能演示"></p>
+<p align="center"><img src="Assets/demo.gif?v=2" width="360" alt="功能演示"></p>
 
 ## 下载安装
 
