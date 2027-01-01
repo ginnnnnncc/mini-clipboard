@@ -8,6 +8,16 @@
 
 <p align="center"><img src="Assets/demo.gif" width="360" alt="功能演示"></p>
 
+## 下载安装
+
+从 [Releases](../../releases) 下载 `MiniClipboard-v1.0.0.zip`：
+
+1. 解压后将 `MiniClipboard.app` 拖入 `/Applications`
+2. 首次打开：**右键点击 → 「打开」**（应用为本地自签名、未经 Apple 公证），或先执行 `xattr -cr /Applications/MiniClipboard.app`
+3. 授予「辅助功能」权限后即可自动粘贴（见下文）
+
+系统要求：**macOS 26+**，**Apple Silicon（arm64）**。
+
 ## 功能
 
 - 自动记录复制过的**文本 / 图片**（最多 100 条，内容自动去重置顶），可开启**持久化**（重启保留历史）
@@ -25,7 +35,8 @@
 ## 环境要求
 
 - macOS 26+（原生液态玻璃）
-- Swift 5.9+（Xcode Command Line Tools）
+- Apple Silicon（Release 包为 arm64）
+- Swift 5.9+（Xcode Command Line Tools，源码构建）
 
 ## 构建与运行
 
@@ -68,5 +79,5 @@ swift build -c release
 
 ## 说明
 
-- 历史仅保存在内存中，退出即清空（如需持久化可自行扩展 `ClipboardStore`）
+- 历史默认**持久化**保存（菜单栏「持久化历史记录」可关闭，关闭后仅存内存、退出即清空）
 - 复制的文件（Finder 文件对象）暂不支持记录
