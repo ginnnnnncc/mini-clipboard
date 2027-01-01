@@ -2,7 +2,7 @@
 
 # MiniClipboard 简易剪贴板
 
-参考 Windows「Win + V 剪贴板历史」实现的 macOS 菜单栏小工具（Swift + AppKit，无第三方依赖）。
+参考 Windows「Win + V」的 macOS 剪贴板历史工具：全局快捷键呼出、自动粘贴，原生液态玻璃 UI。
 
 ## 演示
 
@@ -68,14 +68,14 @@ swift build -c release
 
 ## 常用改动
 
-| 配置 | 位置 |
-| --- | --- |
-| 全局快捷键 | 菜单栏「自定义选项…」设置界面（持久化到 UserDefaults），默认值见 `HotKeyConfig` |
-| 历史条数上限 | `AppDelegate.swift` 中 `ClipboardStore(maxCount:)` |
-| 轮询间隔 | `ClipboardMonitor.start(interval:)` |
-| 图片预览大小 | `HistoryCellView.imagePreviewMaxHeight`（宽度按面板宽度与图片宽高比自适应，不放大） |
-| 选中胶囊弹簧动画 | 「自定义选项…」窗口中「选中动画」滑杆（回稳时长 / 过冲幅度），即时生效 |
-| 历史持久化 | 菜单栏「持久化历史记录」开关（默认开启）；数据存于 `~/Library/Application Support/MiniClipboard/history.json`，防抖 1 秒落盘，关闭开关即清除磁盘数据 |
+| 配置             | 位置                                                                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 全局快捷键       | 菜单栏「自定义选项…」设置界面（持久化到 UserDefaults），默认值见 `HotKeyConfig`                                                                     |
+| 历史条数上限     | `AppDelegate.swift` 中 `ClipboardStore(maxCount:)`                                                                                                 |
+| 轮询间隔         | `ClipboardMonitor.start(interval:)`                                                                                                                  |
+| 图片预览大小     | `HistoryCellView.imagePreviewMaxHeight`（宽度按面板宽度与图片宽高比自适应，不放大）                                                                  |
+| 选中胶囊弹簧动画 | 「自定义选项…」窗口中「选中动画」滑杆（回稳时长 / 过冲幅度），即时生效                                                                                |
+| 历史持久化       | 菜单栏「持久化历史记录」开关（默认开启）；数据存于 `~/Library/Application Support/MiniClipboard/history.json`，防抖 1 秒落盘，关闭开关即清除磁盘数据 |
 
 ## 说明
 
